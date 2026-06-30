@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "Read",
+      "Edit",
+      "Write",
+      "Glob",
+      "Grep",
+      "Bash",
+      "WebFetch",
+      "WebSearch",
+      "mcp__playwright__*"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(rm -rf /*)",
+      "Bash(rm -rf ~/*)",
+      "Bash(:(){:|:&};:)",
+      "Bash(curl * | sh)",
+      "Bash(curl * | bash)",
+      "Bash(wget * | sh)",
+      "Bash(wget * | bash)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./**/.env)",
+      "Read(./**/.env.*)",
+      "Read(~/.aws/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.genharden/secrets/**)",
+      "Read(~/.config/gh/**)",
+      "Read(./.genharden/secrets/**)",
+      "Edit(genharden.gates.mjs)",
+      "Edit(tools/gen.mjs)",
+      "Edit(.github/**)",
+      "Edit(.claude/**)",
+      "Edit(CODEOWNERS)",
+      "Write(genharden.gates.mjs)",
+      "Write(tools/gen.mjs)",
+      "Write(.github/**)",
+      "Write(.claude/**)",
+      "Write(CODEOWNERS)"
+    ]
+  }
+}

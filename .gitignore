@@ -1,0 +1,45 @@
+# --- 시크릿 / 환경 (절대 커밋 금지) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+*.secret
+
+# --- genharden 런타임 마커 (워크트리 로컬, 증거는 GitHub 에) ---
+.genharden/
+
+# --- 의존성 ---
+node_modules/
+.pnpm-store/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+vendor/
+
+# --- 빌드 산출물 ---
+dist/
+build/
+out/
+.next/
+.nuxt/
+.svelte-kit/
+coverage/
+*.log
+
+# --- 테스트/도구 산출물 ---
+playwright-report/
+test-results/
+.cache/
+
+# --- OS / 에디터 ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,79 @@
+name: CI
+
+# Quality gates = the Node gate runner (tools/gen.mjs). No 'make' (not cross-platform).
+# Job names (lint/typecheck/test/build/e2e/security) match the branch-protection required status checks 1:1,
+# so every repo uses the same protection config. Each job runs 'node tools/gen.mjs setup' then '... <job>'.
+# Gates with no stack implementation are no-op (green). Node is assumed installed on every host/runner.
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# Cancel a ref's in-flight run for fast feedback and lower cost.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Least privilege: CI only reads the source.
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 'lts/*' }
+      - run: node tools/gen.mjs setup
+      - run: node tools/gen.mjs lint
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 'lts/*' }
+      - run: node tools/gen.mjs setup
+      - run: node tools/gen.mjs typecheck
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 'lts/*' }
+      - run: node tools/gen.mjs setup
+      - run: node tools/gen.mjs test
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 'lts/*' }
+      - run: node tools/gen.mjs setup
+      - run: node tools/gen.mjs build
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 'lts/*' }
+      - run: node tools/gen.mjs setup
+      - run: node tools/gen.mjs e2e
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # full history for history-scanning tools (e.g. gitleaks/semgrep)
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with: { node-version: 'lts/*' }
+      - run: node tools/gen.mjs setup
+      - run: node tools/gen.mjs security

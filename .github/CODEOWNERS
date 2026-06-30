@@ -1,0 +1,24 @@
+# CODEOWNERS — 게이트 파일과 민감 경로는 인간 리뷰 필수.
+#
+# setup 시 @OWNER_PLACEHOLDER 를 실제 owner(개인 핸들 또는 @org/team)로 치환하세요.
+# (setup-project.sh / 운영자가 수행)
+#
+# 동작:
+#  - 여기 매칭되는 경로를 건드리는 PR 은 require_code_owner_reviews 로 인간 승인 없이는 머지 불가.
+#    → 디스패처가 해당 PR 을 state:blocked 로 두고 Slack /approve 를 요청한다.
+#  - 일반 코드는 소유자가 없으므로 (Codex 점수 ≥4 + CI green) 자동 머지 가능.
+
+# --- 품질 게이트 파일 (워커가 무력화하지 못하도록 보호) ---
+/.github/                @OWNER_PLACEHOLDER
+/tools/gen.mjs           @OWNER_PLACEHOLDER
+/genharden.gates.mjs     @OWNER_PLACEHOLDER
+/.claude/                @OWNER_PLACEHOLDER
+
+# --- 민감/보호 경로 (auth/결제/마이그레이션/인프라) ---
+**/auth/**               @OWNER_PLACEHOLDER
+**/payments/**           @OWNER_PLACEHOLDER
+**/billing/**            @OWNER_PLACEHOLDER
+**/migrations/**         @OWNER_PLACEHOLDER
+/infra/                  @OWNER_PLACEHOLDER
+**/infra/**              @OWNER_PLACEHOLDER
+/terraform/              @OWNER_PLACEHOLDER
