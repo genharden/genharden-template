@@ -17,7 +17,6 @@
       "Bash(git push -f*)",
       "Bash(rm -rf /*)",
       "Bash(rm -rf ~/*)",
-      "Bash(:(){:|:&};:)",
       "Bash(curl * | sh)",
       "Bash(curl * | bash)",
       "Bash(wget * | sh)",

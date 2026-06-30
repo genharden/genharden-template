@@ -38,7 +38,7 @@ PR 이 머지되려면:
 1. **객관 CI** — 브랜치 보호의 필수 상태 체크(위 6개)가 **전부 green**.
 2. **판단 게이트** — Codex 리뷰 점수가 **현재 head SHA 기준 ≥ 4 ∧ blockers=[]**. (리뷰한 SHA ≠ head 면 재리뷰)
 3. **베이스 최신** — 브랜치 보호 `strict=true`. 뒤처지면 `update-branch` 로 베이스 병합 후 CI 재실행·재리뷰.
-4. **보호 경로** — diff 가 `CODEOWNERS` 보호 경로(auth/payments/migrations/infra, 게이트 파일)를 건드리면 인간 승인 필요 → 디스패처가 `state:blocked` + Slack `/approve` 요청.
+4. **보호 경로** — diff 가 `CODEOWNERS` 보호 경로(auth/payments/migrations/infra, 게이트 파일)를 건드리면 인간 승인 필요 → 디스패처가 `state:blocked` + Slack `approve` 요청.
 
 머지는 **디스패처만**(단일 직렬 액터, squash + delete-branch)이 수행한다. 머지가 이슈를 close = 완료.
 
